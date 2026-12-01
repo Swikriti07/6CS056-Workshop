@@ -1,18 +1,21 @@
-@props(['title' => 'Home'])
+@props(['title' => 'Training Institute'])
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title }} | Training Institute</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <title>{{ $title }}</title>
+    {{-- add the CSS link your Workshop 2 pages used --}}
 </head>
 <body>
     <x-navbar />
-    <main class="container">
-        <x-alert />
+
+    <main>
+        @if (session('success'))
+            <p class="success">{{ session('success') }}</p>
+        @endif
+
         {{ $slot }}
     </main>
-    <x-footer />
 </body>
 </html>
